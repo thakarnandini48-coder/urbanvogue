@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Clothing | Urban Vogue</title>
+
+    <link rel="stylesheet" href="clothing.css">
+</head>
+
+<body>
+    <header>
+        <h1>Urban Vogue</h1>
+        <p>Style meets AI-powered shopping</p>
+    </header>
+
+    
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="clothing.html">Clothing</a>
+        <a href="cart.html">Cart</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    
+    <section class="heading">
+        <h2>Explore Our Clothing Collection</h2>
+
+        <p>
+            Discover your style with our latest fashion trends.
+            Find the perfect outfit for every occasion.
+        </p>
+    </section>
+
+
+    <section class="categories">
+
+        <h2>Shop By Category</h2>
+
+        <div class="category-container">
+
+            <div class="category">
+                <img
+                    src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&q=80"
+                    alt="Women's collection">
+
+                <h3>Women's Collection</h3>
+
+                <p>Elegant styles for every occasion.</p>
+
+                <a href="#women" class="button">Explore Women</a>
+            </div>
+
+            <div class="category">
+                <img
+                    src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=600&q=80"
+                    alt="Men's collection">
+
+                <h3>Men's Collection</h3>
+
+                <p>Modern looks with timeless style.</p>
+
+                <a href="#men" class="button">Explore Men</a>
+            </div>
+
+            <div class="category">
+                <img
+                    src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=600&q=80"
+                    alt="Casual clothing">
+
+                <h3>Casual Wear</h3>
+
+                <p>Comfortable outfits for everyday life.</p>
+
+                <a href="#casual" class="button">Explore Casual</a>
+            </div>
+
+        </div>
+
+    </section>
+    
+
+    
+    <section class="products" id="women">
+
+        <h2>Women's Fashion</h2>
+
+        <div class="product-container">
+
+            <div class="product">
+                <img
+                    src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=600&q=80"
+                    alt="Elegant dress">
+
+                <h3>Elegant Dress</h3>
+
+                <p class="price">₹1,499</p>
+
+                <button onclick="addToCart('Elegant Dress', 1499)">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="product">
+                <img
+                    src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=600&q=80"
+                    alt="Stylish women's outfit">
+
+                <h3>Stylish Outfit</h3>
+
+                <p class="price">₹1,199</p>
+
+                <button onclick="addToCart('Stylish Outfit', 1199)">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="product">
+                <img
+                    src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=600&q=80"
+                    alt="Fashion dress">
+
+                <h3>Floral Dress</h3>
+
+                <p class="price">₹1,799</p>
+
+                <button onclick="addToCart('Floral Dress', 1799)">
+                    Add to Cart
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+    
+    <section class="products" id="men">
+
+        <h2>Men's Fashion</h2>
+
+        <div class="product-container">
+
+            <div class="product">
+                <img
+                    src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=600&q=80"
+                    alt="Men's formal outfit">
+
+                <h3>Classic Formal Wear</h3>
+
+                <p class="price">₹1,999</p>
+
+                <button onclick="addToCart('Classic Formal Wear', 1999)">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="product">
+                <img
+                    src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=600&q=80"
+                    alt="Men's casual fashion">
+
+                <h3>Casual Shirt</h3>
+
+                <p class="price">₹899</p>
+
+                <button onclick="addToCart('Casual Shirt', 899)">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="product">
+                <img
+                    src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=600&q=80"
+                    alt="Men's T-shirt">
+
+                <h3>Classic T-Shirt</h3>
+
+                <p class="price">₹699</p>
+
+                <button onclick="addToCart('Classic T-Shirt', 699)">
+                    Add to Cart
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+    
+    <footer>
+        <h2>Urban Vogue</h2>
+
+        <p>Discover Your Style. Define Your Story.</p>
+
+        <p>© 2026 Urban Vogue | All Rights Reserved</p>
+    </footer>
+
+    
+    <script>
+        function addToCart(name, price) {
+
+            let cart = JSON.parse(
+                localStorage.getItem("urbanVogueCart") || "[]"
+            );
+
+            cart.push({
+                name: name,
+                price: price
+            });
+
+            localStorage.setItem(
+                "urbanVogueCart",
+                JSON.stringify(cart)
+            );
+
+            alert(name + " added to your cart!");
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | Urban Vogue</title>
+    <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+
+    <header>
+        <h1>Urban Vogue</h1>
+
+        <nav>
+            <a href="urbanvogue.html">Home</a>
+            <a href="clothing.html">Clothing</a>
+            <a href="cart.html">My Cart</a>
+        </nav>
+    </header>
+
+
+    <section class="cart-container">
+
+        <h2>My Shopping Cart 🛍️</h2>
+        <p class="subtitle">Your style, your choice!</p>
+
+        <div class="cart-item">
+            <img src="https://viveboutiqueap.com/cdn/shop/files/a556ec240c5f8378b36a9bae20f9d808f77dff2e45443fd9d1ed163c592b42c7.jpg?v=1775601591&width=1000" alt="Women's Collection">
+
+            <div class="item-details">
+                <h3>Women's Collection</h3>
+                <p>Elegant Fashion Outfit</p>
+                <p class="price">₹799</p>
+
+                <label>Quantity:</label>
+                <input type="number" value="1" min="1">
+
+                <button onclick="removeItem(this)">Remove</button>
+            </div>
+        </div>
+
+    
+        <div class="cart-item">
+            <img src="https://i.pinimg.com/736x/70/0e/d5/700ed548dab68d3105d4b5755f550ebf.jpg" alt="Men's Collection">
+
+            <div class="item-details">
+                <h3>Men's Collection</h3>
+                <p>Classic Casual Outfit</p>
+                <p class="price">₹1990</p>
+
+                <label>Quantity:</label>
+                <input type="number" value="1" min="1">
+
+                <button onclick="removeItem(this)">Remove</button>
+            </div>
+        </div>
+
+        
+        <div class="cart-summary">
+            <h3>Total: ₹<span id="total">2789</span></h3>
+
+            <button class="checkout-btn"
+                    onclick="alert('Thank you for shopping with Urban Vogue!')">
+                Proceed to Checkout
+            </button>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 Urban Vogue | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        function updateTotal() {
+            let total = 0;
+
+            document.querySelectorAll(".cart-item").forEach(function(item) {
+                let price = Number(
+                    item.querySelector(".price").textContent.replace("₹", "")
+                );
+
+                let quantity = Number(
+                    item.querySelector('input[type="number"]').value
+                );
+
+                total += price * Math.max(1, quantity);
+            });
+
+            document.getElementById("total").textContent = total;
+        }
+
+        document.querySelectorAll('.cart-item input').forEach(function(input) {
+            input.addEventListener('input', updateTotal);
+        });
+
+        function removeItem(button) {
+            button.closest(".cart-item").remove();
+            updateTotal();
+        }
+
+        updateTotal();
+    </script>
+
+</body>
+</html>
